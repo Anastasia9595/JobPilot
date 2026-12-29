@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../data/repositories/auth_repository.dart';
 import '../ui/auth/widgets/login_screen.dart';
 import '../ui/core/ui/app_icons.dart';
+import '../ui/jobs/widgets/jobs_page.dart';
 import '../ui/placeholder/placeholder_page.dart';
 import '../ui/shell/app_shell.dart';
 import '../ui/shell/more_page.dart';
@@ -44,7 +45,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           _branch('/', 'Start', AppIcons.viewDashboardOutline),
           _branch('/applications', 'Bewerben', AppIcons.clipboardTextOutline),
-          _branch('/jobs', 'Jobs', AppIcons.briefcaseOutline),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: '/jobs', builder: (context, state) => const JobsPage()),
+            ],
+          ),
           _branch('/training', 'Training', AppIcons.schoolOutline),
           StatefulShellBranch(
             routes: [
