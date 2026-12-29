@@ -24,3 +24,6 @@ supabase db reset   # spielt alle Migrationen ein
 
 ## App-Architektur
 Ordnerstruktur und Schichten: siehe `docs/adr/002-app-architecture.md` (Flutter-Architektur mit Riverpod).
+
+## Sicherheit in der CI
+`.github/workflows/security.yml` prüft bei jedem PR: Secret-Scan (gitleaks, Regeln in `.gitleaks.toml`), keine Erwähnung von `service_role` in `app/` und bekannte Lücken in Abhängigkeiten (osv-scanner).

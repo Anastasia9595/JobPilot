@@ -1,0 +1,10 @@
+title = "JobPilot gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "service-role-in-app"
+description = "The Supabase service_role key must never appear in the Flutter app"
+regex = '''service_role'''
+path = '''^app/'''
