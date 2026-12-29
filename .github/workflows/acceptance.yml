@@ -19,8 +19,9 @@ jobs:
         env:
           BODY: ${{ github.event.pull_request.body }}
         run: |
-          printf '%s\n' "$BODY" | grep -Eiq '(closes|fixes|refs) +#[0-9]+' \
-            || { echo "PR body needs 'Closes #<ticket>'."; exit 1; }
+          # Chores without a ticket must say so on a line of their own: "No ticket: <reason>".
+          printf '%s\n' "$BODY" | grep -Eiq '(^|[^a-z])(closes|fixes|refs) +#[0-9]+|^no ticket: .+' \
+            || { echo "PR body needs 'Closes #<ticket>' or 'No ticket: <reason>'."; exit 1; }
           if printf '%s\n' "$BODY" | awk '/^## Ticket acceptance/{s=1;next} /^## /{s=0} s' | grep -q '^- \[ \]'; then
             echo "Ticket acceptance has unchecked boxes."; exit 1
           fi

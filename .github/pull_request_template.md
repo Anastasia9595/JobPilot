@@ -1,4 +1,4 @@
-Closes #<!-- Ticketnummer -->
+Closes #<!-- ticket number; for chores write "No ticket: <reason>" instead -->
 
 ## What changes
 <!-- One or two sentences. -->
