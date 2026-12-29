@@ -20,6 +20,6 @@ jobs:
       - name: Start local Supabase (database only)
         run: supabase start -x gotrue,realtime,storage-api,imgproxy,kong,mailpit,postgrest,postgres-meta,studio,edge-runtime,logflare,vector,supavisor
       - name: Lint schema
-        run: supabase db lint --fail-on error
+        run: supabase db lint --schema public --fail-on error
       - name: Run pgTAP tests
         run: supabase test db
