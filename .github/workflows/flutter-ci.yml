@@ -1,14 +1,11 @@
 name: Flutter CI
 
+# No path filter on purpose: a required status check that is skipped by a filter
+# would block every pull request that does not touch app/.
 on:
   pull_request:
-    paths:
-      - "app/**"
-      - ".github/workflows/flutter-ci.yml"
   push:
     branches: [main]
-    paths:
-      - "app/**"
 
 permissions:
   contents: read

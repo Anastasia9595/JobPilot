@@ -1,0 +1,4 @@
+# Every change needs the owner as reviewer. Extra rules for sensitive areas.
+*                   @Anastasia9595
+/supabase/          @Anastasia9595
+/.github/           @Anastasia9595
