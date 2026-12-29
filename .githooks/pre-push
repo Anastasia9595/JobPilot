@@ -3,7 +3,21 @@
 # Skip once with: git push --no-verify (use sparingly, CI runs the same checks).
 set -e
 
-cd "$(git rev-parse --show-toplevel)/app"
+root="$(git rev-parse --show-toplevel)"
+
+echo "pre-push: secret scan (gitleaks)"
+if command -v gitleaks >/dev/null 2>&1; then
+  # Scans every commit that is not on origin/main yet. This repository is public.
+  gitleaks git --no-banner --redact --config "$root/.gitleaks.toml" \
+    --log-opts="origin/main..HEAD" "$root"
+else
+  echo "gitleaks is not installed, so the secret scan cannot run." >&2
+  echo "Install it once: winget install gitleaks.gitleaks  (macOS: brew install gitleaks)" >&2
+  echo "Open a new terminal afterwards. Skip once with: git push --no-verify" >&2
+  exit 1
+fi
+
+cd "$root/app"
 
 echo "pre-push: dart format"
 dart format --output=none --set-exit-if-changed .
