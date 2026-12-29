@@ -23,7 +23,7 @@ void main() {
   });
 
   testWidgets('signed-in people land on the start page', (tester) async {
-    await pumpApp(tester, FakeAuthRepository(signedIn: true));
+    await pumpApp(tester, FakeAuthRepository(isSignedIn: true));
     expect(find.text('Diese Seite entsteht gerade.'), findsOneWidget);
   });
 
@@ -41,7 +41,7 @@ void main() {
   });
 
   testWidgets('signing out sends people back to the login', (tester) async {
-    final auth = FakeAuthRepository(signedIn: true);
+    final auth = FakeAuthRepository(isSignedIn: true);
     await pumpApp(tester, auth);
 
     await auth.signOut();

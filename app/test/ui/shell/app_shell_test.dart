@@ -13,7 +13,7 @@ Future<void> pumpSignedIn(WidgetTester tester, Size size) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        authRepositoryProvider.overrideWithValue(FakeAuthRepository(signedIn: true)),
+        authRepositoryProvider.overrideWithValue(FakeAuthRepository(isSignedIn: true)),
       ],
       child: const JobPilotApp(),
     ),
