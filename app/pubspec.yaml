@@ -65,6 +65,9 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  assets:
+    - assets/icons/
+
   # Nunito Sans is a variable font: one file covers regular (400) and bold (700).
   # Licence: SIL Open Font License 1.1 (Google Fonts).
   fonts:
