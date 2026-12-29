@@ -27,3 +27,19 @@ jobs:
       - name: Design token check
         run: dart run tool/check_tokens.dart
       - run: flutter test
+
+  # Proves the web app still compiles. The artifact is not deployed here.
+  web-build:
+    name: web-build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build web --release
