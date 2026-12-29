@@ -1,0 +1,17 @@
+#!/bin/sh
+# Runs before every `git push`. A failing check stops the push.
+# Skip once with: git push --no-verify (use sparingly, CI runs the same checks).
+set -e
+
+cd "$(git rev-parse --show-toplevel)/app"
+
+echo "pre-push: flutter analyze"
+flutter analyze
+
+echo "pre-push: design token check"
+dart run tool/check_tokens.dart
+
+echo "pre-push: flutter test"
+flutter test
+
+echo "pre-push: all checks passed"

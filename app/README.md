@@ -15,3 +15,13 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+## Checks before every push
+
+A Git hook runs `flutter analyze`, the design token check and `flutter test` before each `git push`. If one fails, nothing is pushed. Enable it once per clone, from the repository root:
+
+```
+git config core.hooksPath .githooks
+```
+
+Skip it in an emergency with `git push --no-verify`; CI runs the same checks and blocks the merge anyway.
