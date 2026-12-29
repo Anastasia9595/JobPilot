@@ -15,15 +15,18 @@ ProviderContainer makeContainer(FakeAuthRepository auth) {
 }
 
 void main() {
-  test('rejects an e-mail address without @ and does not call the backend', () async {
-    final auth = FakeAuthRepository();
-    final container = makeContainer(auth);
+  test(
+    'rejects an e-mail address without @ and does not call the backend',
+    () async {
+      final auth = FakeAuthRepository();
+      final container = makeContainer(auth);
 
-    await container.read(loginViewModelProvider.notifier).submit('nope', 'x');
+      await container.read(loginViewModelProvider.notifier).submit('nope', 'x');
 
-    expect(container.read(loginViewModelProvider).error, isNotNull);
-    expect(auth.calls, isEmpty);
-  });
+      expect(container.read(loginViewModelProvider).error, isNotNull);
+      expect(auth.calls, isEmpty);
+    },
+  );
 
   test('rejects an empty password', () async {
     final auth = FakeAuthRepository();
@@ -50,10 +53,13 @@ void main() {
   });
 
   test('shows the backend message when sign-in fails', () async {
-    final auth = FakeAuthRepository()..failWith = const AuthFailure('Falsches Passwort');
+    final auth = FakeAuthRepository()
+      ..failWith = const AuthFailure('Falsches Passwort');
     final container = makeContainer(auth);
 
-    await container.read(loginViewModelProvider.notifier).submit('a@b.de', 'pw');
+    await container
+        .read(loginViewModelProvider.notifier)
+        .submit('a@b.de', 'pw');
 
     final state = container.read(loginViewModelProvider);
     expect(state.error, 'Falsches Passwort');
@@ -75,7 +81,9 @@ void main() {
     final auth = FakeAuthRepository();
     final container = makeContainer(auth);
 
-    await container.read(loginViewModelProvider.notifier).submit('  a@b.de ', 'pw');
+    await container
+        .read(loginViewModelProvider.notifier)
+        .submit('  a@b.de ', 'pw');
 
     expect(auth.calls, ['signIn:a@b.de']);
   });

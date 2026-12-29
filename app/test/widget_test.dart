@@ -32,7 +32,10 @@ void main() {
     await pumpApp(tester, auth);
 
     await tester.enterText(find.byKey(const Key('email')), 'a@example.com');
-    await tester.enterText(find.byKey(const Key('password')), 'secret-password');
+    await tester.enterText(
+      find.byKey(const Key('password')),
+      'secret-password',
+    );
     await tester.tap(find.byKey(const Key('submit')));
     await tester.pumpAndSettle();
 

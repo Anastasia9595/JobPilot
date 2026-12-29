@@ -13,7 +13,10 @@ double contrast(Color a, Color b) {
 void main() {
   group('text colours reach 4.5:1 (WCAG AA)', () {
     final pairs = <String, (Color, Color)>{
-      'textStrong on surfaceBase': (AppColors.textStrong, AppColors.surfaceBase),
+      'textStrong on surfaceBase': (
+        AppColors.textStrong,
+        AppColors.surfaceBase,
+      ),
       'textStrong on surfaceAlt': (AppColors.textStrong, AppColors.surfaceAlt),
       'textMuted on surfaceBase': (AppColors.textMuted, AppColors.surfaceBase),
       'textMuted on surfaceAlt': (AppColors.textMuted, AppColors.surfaceAlt),

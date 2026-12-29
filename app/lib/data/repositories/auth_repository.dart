@@ -44,7 +44,5 @@ class SupabaseAuthRepository implements AuthRepository {
 
 /// Tests override this provider with a fake.
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  return SupabaseAuthRepository(
-    AuthService(Supabase.instance.client.auth),
-  );
+  return SupabaseAuthRepository(AuthService(Supabase.instance.client.auth));
 });

@@ -13,16 +13,38 @@ class NavDestination {
 abstract final class NavDestinations {
   static const int moreBranch = 4;
 
-  static const start = NavDestination('Start', AppIcons.viewDashboardOutline, 0);
-  static const applications =
-      NavDestination('Bewerben', AppIcons.clipboardTextOutline, 1);
+  static const start = NavDestination(
+    'Start',
+    AppIcons.viewDashboardOutline,
+    0,
+  );
+  static const applications = NavDestination(
+    'Bewerben',
+    AppIcons.clipboardTextOutline,
+    1,
+  );
   static const jobs = NavDestination('Jobs', AppIcons.briefcaseOutline, 2);
   static const training = NavDestination('Training', AppIcons.schoolOutline, 3);
-  static const more = NavDestination('Mehr', AppIcons.dotsHorizontal, moreBranch);
-  static const documents =
-      NavDestination('Dokumente', AppIcons.fileDocumentOutline, 5);
-  static const calendar = NavDestination('Kalender', AppIcons.calendarOutline, 6);
-  static const settings = NavDestination('Einstellungen', AppIcons.cogOutline, 7);
+  static const more = NavDestination(
+    'Mehr',
+    AppIcons.dotsHorizontal,
+    moreBranch,
+  );
+  static const documents = NavDestination(
+    'Dokumente',
+    AppIcons.fileDocumentOutline,
+    5,
+  );
+  static const calendar = NavDestination(
+    'Kalender',
+    AppIcons.calendarOutline,
+    6,
+  );
+  static const settings = NavDestination(
+    'Einstellungen',
+    AppIcons.cogOutline,
+    7,
+  );
 
   /// Bottom bar on phones.
   static const phone = [start, applications, jobs, training, more];

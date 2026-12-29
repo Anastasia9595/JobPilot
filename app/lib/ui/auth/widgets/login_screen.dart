@@ -28,7 +28,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   void _submit() {
     unawaited(
-      ref.read(loginViewModelProvider.notifier).submit(_email.text, _password.text),
+      ref
+          .read(loginViewModelProvider.notifier)
+          .submit(_email.text, _password.text),
     );
   }
 
@@ -81,7 +83,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   Text(
                     state.error!,
                     key: const Key('login-error'),
-                    style: textTheme.bodyMedium?.copyWith(color: AppColors.error),
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: AppColors.error,
+                    ),
                   ),
                 ],
                 if (state.info != null) ...[

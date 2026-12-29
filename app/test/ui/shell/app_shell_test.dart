@@ -13,7 +13,9 @@ Future<void> pumpSignedIn(WidgetTester tester, Size size) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        authRepositoryProvider.overrideWithValue(FakeAuthRepository(isSignedIn: true)),
+        authRepositoryProvider.overrideWithValue(
+          FakeAuthRepository(isSignedIn: true),
+        ),
       ],
       child: const JobPilotApp(),
     ),
@@ -30,7 +32,9 @@ void main() {
     expect(find.byType(NavigationDestination), findsNWidgets(5));
   });
 
-  testWidgets('wide screens show a side bar with seven entries', (tester) async {
+  testWidgets('wide screens show a side bar with seven entries', (
+    tester,
+  ) async {
     await pumpSignedIn(tester, const Size(1280, 800));
 
     expect(find.byType(NavigationRail), findsOneWidget);
@@ -38,7 +42,9 @@ void main() {
     expect(find.text('Einstellungen'), findsOneWidget);
   });
 
-  testWidgets('"Mehr" on a phone lists documents, calendar and settings', (tester) async {
+  testWidgets('"Mehr" on a phone lists documents, calendar and settings', (
+    tester,
+  ) async {
     await pumpSignedIn(tester, const Size(400, 800));
 
     await tester.tap(find.text('Mehr'));

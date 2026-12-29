@@ -37,7 +37,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
-      GoRoute(path: loginPath, builder: (context, state) => const LoginScreen()),
+      GoRoute(
+        path: loginPath,
+        builder: (context, state) => const LoginScreen(),
+      ),
       // Branch order must match NavDestination.branchIndex.
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
@@ -48,7 +51,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           _branch('/training', 'Training', AppIcons.schoolOutline),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/more', builder: (context, state) => const MorePage()),
+              GoRoute(
+                path: '/more',
+                builder: (context, state) => const MorePage(),
+              ),
             ],
           ),
           _branch('/documents', 'Dokumente', AppIcons.fileDocumentOutline),
