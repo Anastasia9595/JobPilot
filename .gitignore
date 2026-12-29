@@ -1,0 +1,27 @@
+# Geheimnisse
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Persönliche Unterlagen nie committen
+Lebenslauf*
+Zeugnis*
+*.pdf
+
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins*
+.packages
+*.iml
+.idea/
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
+
+# System
+.DS_Store
+Thumbs.db

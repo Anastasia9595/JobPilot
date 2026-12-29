@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>JobPilot Architektur</title>
+<meta name="claude:search" content="Architekturdiagramm einer Bewerbungs-App: Flutter-App am Handy und im Browser, Supabase als zentrale Datenbank mit Login, n8n-Workflows für Jobsuche und Mails, externe Dienste und ein GitHub-Monorepo. Eine einzelne Seite mit einer Grafik und kurzer Erklärung.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px 16px 40px; max-width: 1040px; margin-inline: auto; line-height: 1.5; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  p.lead { margin: 0 0 20px; opacity: .75; }
+  figure { margin: 0; }
+  svg { max-width: 100%; height: auto; display: block; }
+  figcaption { margin-top: 12px; font-size: .9rem; opacity: .8; }
+  ol { padding-left: 20px; font-size: .95rem; }
+  li { margin-bottom: 6px; }
+  svg text { fill: currentColor; font-family: system-ui, sans-serif; }
+  .box { fill: currentColor; fill-opacity: .06; stroke: currentColor; stroke-opacity: .6; stroke-width: 1.2; }
+  .group { fill: none; stroke: currentColor; stroke-opacity: .5; stroke-width: 1.5; }
+  .t { font-size: 13px; }
+  .s { font-size: 11px; opacity: .7; }
+  .h { font-size: 14px; font-weight: 600; }
+  .line { stroke: currentColor; stroke-width: 1.5; fill: none; }
+  .dash { stroke: currentColor; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; stroke-opacity: .6; }
+</style>
+</head>
+<body>
+<h1>JobPilot: so hängt alles zusammen</h1>
+<p class="lead">Flutter spricht nur mit Supabase. n8n sammelt im Hintergrund und schreibt in dieselbe Datenbank.</p>
+
+<figure>
+<svg viewBox="0 0 1000 540" role="img" aria-label="Architektur von JobPilot: Flutter-App (Handy und Web) liest und schreibt in Supabase; n8n schreibt Jobs in Supabase und holt Daten von externen Diensten; der Code liegt im GitHub-Monorepo.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <!-- Spaltenüberschriften -->
+  <text class="s" x="30" y="40">Nutzer</text>
+  <text class="s" x="310" y="40">Zentrale Daten</text>
+  <text class="s" x="640" y="40">Automatisierung</text>
+  <text class="s" x="850" y="40">Außen</text>
+
+  <!-- Clients -->
+  <rect class="box" x="30" y="90" width="180" height="70" rx="8"/>
+  <text class="h" x="120" y="122" text-anchor="middle">Handy</text>
+  <text class="s" x="120" y="142" text-anchor="middle">Flutter-App (Android/iOS)</text>
+
+  <rect class="box" x="30" y="200" width="180" height="70" rx="8"/>
+  <text class="h" x="120" y="232" text-anchor="middle">PC-Browser</text>
+  <text class="s" x="120" y="252" text-anchor="middle">Flutter Web (gleicher Code)</text>
+
+  <!-- Supabase -->
+  <rect class="group" x="310" y="60" width="230" height="250" rx="10"/>
+  <text class="h" x="425" y="84" text-anchor="middle">Supabase</text>
+  <rect class="box" x="330" y="100" width="190" height="36" rx="6"/>
+  <text class="t" x="425" y="123" text-anchor="middle">Login (Auth)</text>
+  <rect class="box" x="330" y="146" width="190" height="36" rx="6"/>
+  <text class="t" x="425" y="169" text-anchor="middle">Datenbank + RLS (user_id)</text>
+  <rect class="box" x="330" y="192" width="190" height="36" rx="6"/>
+  <text class="t" x="425" y="215" text-anchor="middle">Storage (PDFs, Zeugnisse)</text>
+  <rect class="box" x="330" y="238" width="190" height="36" rx="6"/>
+  <text class="t" x="425" y="261" text-anchor="middle">Realtime (neue Jobs live)</text>
+  <text class="s" x="425" y="296" text-anchor="middle">jede Person sieht nur ihre Daten</text>
+
+  <!-- n8n -->
+  <rect class="group" x="640" y="60" width="160" height="250" rx="10"/>
+  <text class="h" x="720" y="84" text-anchor="middle">n8n</text>
+  <rect class="box" x="655" y="100" width="130" height="36" rx="6"/>
+  <text class="t" x="720" y="123" text-anchor="middle">Jobs finden</text>
+  <rect class="box" x="655" y="146" width="130" height="36" rx="6"/>
+  <text class="t" x="720" y="169" text-anchor="middle">Mails auswerten</text>
+  <rect class="box" x="655" y="192" width="130" height="36" rx="6"/>
+  <text class="t" x="720" y="215" text-anchor="middle">Anschreiben</text>
+  <text class="s" x="720" y="296" text-anchor="middle">Service-Key nur hier</text>
+
+  <!-- Externe Dienste -->
+  <rect class="group" x="850" y="60" width="130" height="250" rx="10"/>
+  <text class="h" x="915" y="84" text-anchor="middle">Dienste</text>
+  <text class="t" x="915" y="124" text-anchor="middle">Jobportale</text>
+  <text class="t" x="915" y="158" text-anchor="middle">Gmail (IMAP)</text>
+  <text class="t" x="915" y="192" text-anchor="middle">KI (Ollama)</text>
+  <text class="t" x="915" y="226" text-anchor="middle">Reactive Resume</text>
+  <text class="t" x="915" y="260" text-anchor="middle">Fahrzeit-Dienst</text>
+
+  <!-- Pfeile -->
+  <line class="line" x1="210" y1="125" x2="308" y2="125" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="s" x="259" y="115" text-anchor="middle">liest/schreibt</text>
+  <line class="line" x1="210" y1="235" x2="308" y2="235" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="s" x="259" y="225" text-anchor="middle">liest/schreibt</text>
+
+  <line class="line" x1="640" y1="170" x2="542" y2="170" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="s" x="591" y="150" text-anchor="middle">schreibt Jobs</text>
+  <text class="s" x="591" y="163" text-anchor="middle">liest Profil</text>
+
+  <line class="line" x1="802" y1="185" x2="848" y2="185" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <!-- GitHub -->
+  <rect class="group" x="30" y="380" width="950" height="130" rx="10"/>
+  <text class="h" x="50" y="406">GitHub (öffentliches Repo, ein Monorepo)</text>
+  <rect class="box" x="60" y="430" width="150" height="40" rx="6"/>
+  <text class="t" x="135" y="455" text-anchor="middle">app/ (Flutter)</text>
+  <rect class="box" x="350" y="430" width="150" height="40" rx="6"/>
+  <text class="t" x="425" y="455" text-anchor="middle">supabase/ (Migrationen)</text>
+  <rect class="box" x="645" y="430" width="150" height="40" rx="6"/>
+  <text class="t" x="720" y="455" text-anchor="middle">n8n/ (Workflows)</text>
+  <rect class="box" x="830" y="430" width="130" height="40" rx="6"/>
+  <text class="t" x="895" y="455" text-anchor="middle">docs/ (ADRs)</text>
+  <text class="s" x="50" y="496">GitHub Actions: Analyse, Tests, Web-Build. Geheimnisse nur in .env und GitHub Secrets.</text>
+
+  <path class="dash" d="M135,430 L135,330 L120,330 L120,272" marker-end="url(#arrow)"/>
+  <path class="dash" d="M425,430 L425,312" marker-end="url(#arrow)"/>
+  <path class="dash" d="M720,430 L720,312" marker-end="url(#arrow)"/>
+</svg>
+<figcaption>Durchgezogene Pfeile sind Datenfluss zur Laufzeit, gestrichelte Pfeile zeigen, welcher Ordner im Repo was bestimmt.</figcaption>
+</figure>
+
+<h2 style="font-size:1.1rem;margin-top:28px">Der Weg einer Stelle</h2>
+<ol>
+  <li>n8n holt Anzeigen aus den Quellen, berechnet Score und Fahrzeit und speichert sie mit der richtigen <code>user_id</code> in Supabase.</li>
+  <li>Supabase meldet neue Zeilen per Realtime an die App, die Karte erscheint im Swipe-Stapel.</li>
+  <li>Du swipest in der App. Flutter schreibt die Entscheidung nur nach Supabase.</li>
+  <li>n8n bemerkt „gemerkt“, erstellt mit KI und Lebenslauf die Unterlagen und legt PDFs in Supabase Storage ab.</li>
+  <li>Mails aus Gmail ordnet n8n den Bewerbungen zu und ändert den Status. Die App zeigt es live.</li>
+</ol>
+</body>
+</html>
