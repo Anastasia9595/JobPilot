@@ -65,9 +65,11 @@ class AppShell extends StatelessWidget {
     final items = NavDestinations.phone;
     // Pages inside "Mehr" highlight the "Mehr" tab.
     final selected = items.indexWhere(
-      (d) => d.branchIndex == (current > NavDestinations.moreBranch
-          ? NavDestinations.moreBranch
-          : current),
+      (d) =>
+          d.branchIndex ==
+          (current > NavDestinations.moreBranch
+              ? NavDestinations.moreBranch
+              : current),
     );
     return Scaffold(
       body: navigationShell,

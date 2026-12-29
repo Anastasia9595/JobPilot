@@ -18,8 +18,9 @@ void main() {
     expect(AppIcons.all.toSet().length, AppIcons.all.length);
   });
 
-  testWidgets('AppIcon renders an SVG with the default token size',
-      (tester) async {
+  testWidgets('AppIcon renders an SVG with the default token size', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       const Directionality(
         textDirection: TextDirection.ltr,

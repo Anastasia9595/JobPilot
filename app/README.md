@@ -18,7 +18,7 @@ samples, guidance on mobile development, and a full API reference.
 
 ## Checks before every push
 
-A Git hook runs `flutter analyze`, the design token check and `flutter test` before each `git push`. If one fails, nothing is pushed. Enable it once per clone, from the repository root:
+A Git hook checks `dart format`, runs `flutter analyze`, the design token check and `flutter test` before each `git push`. If one fails, nothing is pushed. Enable it once per clone, from the repository root:
 
 ```
 git config core.hooksPath .githooks

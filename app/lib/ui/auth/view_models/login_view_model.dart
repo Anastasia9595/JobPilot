@@ -29,8 +29,12 @@ class LoginViewModel extends Notifier<LoginState> {
 
   /// Returns an error text for invalid input, or null when it is fine.
   String? validate(String email, String password) {
-    if (!email.contains('@')) return 'Bitte gib eine gültige E-Mail-Adresse ein.';
-    if (password.isEmpty) return 'Bitte gib ein Passwort ein.';
+    if (!email.contains('@')) {
+      return 'Bitte gib eine gültige E-Mail-Adresse ein.';
+    }
+    if (password.isEmpty) {
+      return 'Bitte gib ein Passwort ein.';
+    }
     if (state.isRegister && password.length < minPasswordLength) {
       return 'Das Passwort braucht mindestens $minPasswordLength Zeichen.';
     }
@@ -50,9 +54,7 @@ class LoginViewModel extends Notifier<LoginState> {
         final started = await repository.signUp(email.trim(), password);
         state = LoginState(
           isRegister: true,
-          info: started
-              ? null
-              : 'Fast geschafft: Bitte bestätige deine E-Mail-Adresse über den Link, den wir dir geschickt haben.',
+          info: started ? null : 'Fast geschafft: Bitte bestätige deine E-Mail-Adresse über den Link, den wir dir geschickt haben.',
         );
       } else {
         await repository.signIn(email.trim(), password);
@@ -64,5 +66,6 @@ class LoginViewModel extends Notifier<LoginState> {
   }
 }
 
-final loginViewModelProvider =
-    NotifierProvider<LoginViewModel, LoginState>(LoginViewModel.new);
+final loginViewModelProvider = NotifierProvider<LoginViewModel, LoginState>(
+  LoginViewModel.new,
+);
