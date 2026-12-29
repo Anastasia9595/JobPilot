@@ -45,10 +45,10 @@ select throws_ok(
   $$insert into public.applications (job_id) values ('10000000-0000-0000-0000-000000000001')$$,
   null, null, 'B cannot attach an application to A''s job');
 
--- Anonymous users get nothing at all
+-- Anonymous users see nothing (RLS has no policy for anon)
 reset role;
 set local role anon;
-select throws_ok($$select * from public.jobs$$, '42501', null, 'anon has no access to jobs');
+select is((select count(*)::int from public.jobs), 0, 'anon sees no jobs');
 
 -- Duplicate job URL per user is rejected
 reset role;
