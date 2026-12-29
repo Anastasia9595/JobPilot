@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -25,7 +27,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   void _submit() {
-    ref.read(loginViewModelProvider.notifier).submit(_email.text, _password.text);
+    unawaited(
+      ref.read(loginViewModelProvider.notifier).submit(_email.text, _password.text),
+    );
   }
 
   @override

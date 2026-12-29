@@ -18,6 +18,16 @@ Review pull requests in this repository with these priorities.
 - Prefer small widgets, `const` constructors, and handling loading, empty and error states.
 - User-facing text is German. Code, comments, identifiers and commit messages are English.
 
+## Clean code (flag violations in every pull request)
+- No hard-coded colours, spacings, radii, font sizes or icon sizes: use `AppColors`, `AppSpacing`, `AppRadius`, `AppTextStyles`, `AppIconSize`. Icons only through `AppIcon` with Material Design Icons.
+- Names say what a thing is or does; no abbreviations, no single-letter names outside tiny loops. One responsibility per class and per function; split functions that need a comment to explain their sections.
+- No commented-out code, dead code, `print`, or leftover TODOs without an issue.
+- No magic numbers or strings repeated in several places; give them a named constant.
+- Every `Future` is awaited or deliberately wrapped in `unawaited(...)`. Handle errors where the user can see them; never swallow exceptions silently.
+- New logic needs tests (view models with fake repositories, widgets with `pumpWidget`). Flag untested branches.
+- Do not add dependencies without a reason in the pull request description.
+- Do not add new pages or widgets that are not part of the agreed plan.
+
 ## Process
 - Commit messages are English, imperative, short ("Add jobs table").
 - Keep pull requests small and focused on one change.
