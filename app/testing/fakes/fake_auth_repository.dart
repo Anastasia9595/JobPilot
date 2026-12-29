@@ -5,9 +5,8 @@ import 'package:jobpilot/domain/models/auth_failure.dart';
 
 /// In-memory AuthRepository for tests.
 class FakeAuthRepository implements AuthRepository {
-  FakeAuthRepository({bool signedIn = false}) : _signedIn = signedIn;
+  FakeAuthRepository({this.isSignedIn = false});
 
-  bool _signedIn;
   final _controller = StreamController<bool>.broadcast();
 
   /// Set to make the next sign-in or sign-up fail.
@@ -19,13 +18,13 @@ class FakeAuthRepository implements AuthRepository {
   final List<String> calls = [];
 
   @override
-  bool get isSignedIn => _signedIn;
+  bool isSignedIn;
 
   @override
   Stream<bool> get signedInChanges => _controller.stream;
 
   void _setSignedIn(bool value) {
-    _signedIn = value;
+    isSignedIn = value;
     _controller.add(value);
   }
 
