@@ -29,9 +29,12 @@ class LoginViewModel extends Notifier<LoginState> {
 
   /// Returns an error text for invalid input, or null when it is fine.
   String? validate(String email, String password) {
-    if (!email.contains('@'))
+    if (!email.contains('@')) {
       return 'Bitte gib eine gültige E-Mail-Adresse ein.';
-    if (password.isEmpty) return 'Bitte gib ein Passwort ein.';
+    }
+    if (password.isEmpty) {
+      return 'Bitte gib ein Passwort ein.';
+    }
     if (state.isRegister && password.length < minPasswordLength) {
       return 'Das Passwort braucht mindestens $minPasswordLength Zeichen.';
     }
