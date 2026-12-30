@@ -13,7 +13,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  acceptance:
+    name: Acceptance criteria
+    uses: ./.github/workflows/acceptance.yml
+
   deploy:
+    needs: acceptance
     name: Deploy to Cloudflare Pages
     runs-on: ubuntu-latest
     environment: production
