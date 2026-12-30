@@ -1,0 +1,51 @@
+name: Database push
+
+# Manual only. Applies the migrations in supabase/migrations to staging or production.
+# Always run with dry_run = true first and read the list. Production needs your approval
+# (Settings > Environments > production > Required reviewers).
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Which database
+        type: choice
+        options: [staging, production]
+        default: staging
+      dry_run:
+        description: Only show what would be applied
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-push-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  push:
+    name: ${{ inputs.target }} (dry run ${{ inputs.dry_run }})
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Link the project
+        run: supabase link --project-ref "${{ vars.SUPABASE_PROJECT_REF }}"
+      - name: Show pending migrations
+        run: |
+          flag=--linked
+          supabase db push --help | grep -q -- '--remote' && flag=--remote
+          supabase db push "$flag" --dry-run
+      - name: Apply migrations
+        if: ${{ !inputs.dry_run }}
+        run: |
+          flag=--linked
+          supabase db push --help | grep -q -- '--remote' && flag=--remote
+          supabase db push "$flag"
