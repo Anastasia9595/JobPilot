@@ -1,0 +1,30 @@
+name: Feature ready for acceptance
+
+# When the last sub-issue of a feature ticket is closed, mark the feature ticket
+# and tell Anastasia to run /abnahme <feature> in Claude Code.
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  issues: write
+
+jobs:
+  mark:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the parent ticket
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          parent=$(gh api "repos/$REPO/issues/$NUMBER/parent" --jq .number 2>/dev/null) || exit 0
+          read -r done total < <(gh api "repos/$REPO/issues/$parent" \
+            --jq '.sub_issues_summary | "\(.completed) \(.total)"')
+          echo "Parent #$parent: $done of $total sub-issues closed."
+          [ "$total" -gt 0 ] && [ "$done" -eq "$total" ] || exit 0
+          gh api "repos/$REPO/labels" -f name=ready-for-abnahme -f color=0e8a16 >/dev/null 2>&1 || true
+          gh api "repos/$REPO/issues/$parent/labels" -f 'labels[]=ready-for-abnahme' >/dev/null
+          feature=$(gh api "repos/$REPO/issues/$parent" --jq '[.labels[].name | select(startswith("feature:"))][0] // "" | sub("feature:";"")')
+          gh api "repos/$REPO/issues/$parent/comments" -f body="All sub-issues are closed. Ready for acceptance: run \`/abnahme $feature\` in Claude Code."

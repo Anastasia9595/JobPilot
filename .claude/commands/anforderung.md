@@ -4,7 +4,7 @@ argument-hint: <feature-name>
 ---
 Feature: $ARGUMENTS
 
-Interview Anastasia one question at a time (why, who, scope, non-goals, data and
+Use the `grill-me` skill if it is available; otherwise interview Anastasia one question at a time (why, who, scope, non-goals, data and
 security, what "done" means) and read `docs/abnahme.md` and `docs/adr/` first so you do not
 ask what is already decided. Then write `docs/features/$ARGUMENTS/anforderung.md` from
 `docs/templates/anforderung.md` with `status: draft`. Acceptance items must be testable.
