@@ -18,10 +18,13 @@ samples, guidance on mobile development, and a full API reference.
 
 ## Checks before every push
 
-A Git hook checks `dart format`, runs `flutter analyze`, the design token check and `flutter test` before each `git push`. If one fails, nothing is pushed. Enable it once per clone, from the repository root:
+A Git hook scans the new commits for secrets with gitleaks, checks `dart format`, runs `flutter analyze`, the design token check and `flutter test` before each `git push`. If one fails, nothing is pushed. Enable it once per clone, from the repository root:
 
 ```
 git config core.hooksPath .githooks
+winget install gitleaks.gitleaks
 ```
+
+Open a new terminal after installing gitleaks so it is found (Sourcetree too: restart it).
 
 Skip it in an emergency with `git push --no-verify`; CI runs the same checks and blocks the merge anyway.
