@@ -1,0 +1,34 @@
+name: Acceptance
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ticket:
+    name: ticket
+    if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: PR names its ticket and ticks its criteria
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          # Chores without a ticket must say so on a line of their own: "No ticket: <reason>".
+          printf '%s\n' "$BODY" | grep -Eiq '(^|[^a-z])(closes|fixes|refs) +#[0-9]+|^no ticket: .+' \
+            || { echo "PR body needs 'Closes #<ticket>' or 'No ticket: <reason>'."; exit 1; }
+          if printf '%s\n' "$BODY" | awk '/^## Ticket acceptance/{s=1;next} /^## /{s=0} s' | grep -q '^- \[ \]'; then
+            echo "Ticket acceptance has unchecked boxes."; exit 1
+          fi
+
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: tool/check_acceptance.sh

@@ -1,8 +1,14 @@
+Closes #<!-- ticket number; for chores write "No ticket: <reason>" instead -->
+
 ## What changes
 <!-- One or two sentences. -->
 
 ## How was it tested
 <!-- Commands run, screenshots, or "not tested" with the reason. -->
+
+## Ticket acceptance
+<!-- Copy the criteria from the ticket and tick each one. -->
+- [ ] <criterion>
 
 ## Checklist
 - [ ] No secrets or personal documents in the diff
